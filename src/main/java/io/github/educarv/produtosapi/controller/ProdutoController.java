@@ -2,6 +2,8 @@ package io.github.educarv.produtosapi.controller;
 
 import java.util.UUID;
 
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -33,5 +35,14 @@ public class ProdutoController {
         produto.setId(id);
         produtoRepository.save(produto);
         return produto;
+    }
+
+
+    @GetMapping("/{id}")
+    public Produto obterPorId(@PathVariable("id") String id) {
+        // Optional<Produto> produtoOptional = produtoRepository.findById(id);
+        // return produto.isPresent() ? produto.get() : null;
+
+        return produtoRepository.findById(id).orElse(null);
     }
 }
