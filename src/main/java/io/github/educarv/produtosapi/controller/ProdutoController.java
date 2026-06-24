@@ -2,6 +2,7 @@ package io.github.educarv.produtosapi.controller;
 
 import java.util.UUID;
 
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -44,5 +45,17 @@ public class ProdutoController {
         // return produto.isPresent() ? produto.get() : null;
 
         return produtoRepository.findById(id).orElse(null);
+    }
+
+
+    @DeleteMapping("/{id}")
+    public void excluirProduto(@PathVariable("id") String id) {
+        //Em uma aplicaçao real o ideál seria apenas desativar o produto, e não excluir, para manter o histórico de vendas, por exemplo. Algo como:
+        // Produto produto = produtoRepository.findById(id).orElse(null);
+        // if (produto != null) {
+        //     produto.setAtivo(false);
+        //     produtoRepository.save(produto);
+        // }
+        produtoRepository.deleteById(id);
     }
 }
