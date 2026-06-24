@@ -1,10 +1,25 @@
 package io.github.educarv.produtosapi.model;
 
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name = "produto") 
 public class Produto {
  
+    @Id
+    @Column(name = "id") // Anotação para indicar que o atributo id é uma coluna da tabela produto, e que o nome da coluna é codigo. Desnecessario caso o nome do atributo seja igual ao nome da coluna.
     private String id;
+
+    @Column(name = "nome")
     private String nome;
+
+    @Column(name = "descricao")
     private String descricao;
+
+    @Column(name = "preco")
     private Double preco;
 
     //POJO - Plain Old Java Object
