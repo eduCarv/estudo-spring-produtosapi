@@ -13,12 +13,12 @@ Durante o desenvolvimento são praticados conceitos fundamentais e avançados da
 - Spring MVC
 - Spring Data JPA
 - Maven
-- Banco de Dados Relacional
+- Banco de Dados em memória
 - REST APIs
 
 ## 🎯 Objetivos de Aprendizagem
 
-- Estruturar aplicações utilizando Spring Boot.
+- Estruturar aplicações utilizando Spring Boot construindo um simples CRUD
 - Desenvolver APIs REST.
 - Trabalhar com persistência de dados utilizando JPA/Hibernate.
 - Aplicar conceitos de injeção de dependência.
